@@ -1,12 +1,24 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
+  standalone: true,
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
+  styleUrls: ['./app.css'],
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('order-management-ui');
+export class AppComponent {
+
+  constructor(private router: Router) {}
+
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('loggedIn');
+  }
+
+  logout() {
+    localStorage.removeItem('loggedIn');
+    this.router.navigate(['/']);
+  }
 }
