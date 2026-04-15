@@ -1,0 +1,47 @@
+<h3>Users</h3>
+
+<!-- 🔥 Add User Form -->
+<div class="card p-3 mb-3 shadow-sm">
+  <div class="row">
+    <div class="col-md-4">
+      <input class="form-control" [(ngModel)]="name" placeholder="Name">
+    </div>
+    <div class="col-md-4">
+      <input class="form-control" [(ngModel)]="email" placeholder="Email">
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-primary w-100" (click)="addUser()">Add User</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔍 Search -->
+<input 
+  class="form-control mb-3" 
+  [(ngModel)]="search" 
+  placeholder="Search user by name"
+/>
+
+<!-- 📊 Table -->
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let u of filteredUsers">
+      <td>{{u.id}}</td>
+      <td>{{u.name}}</td>
+    </tr>
+
+    <!-- ❌ No Data -->
+    <tr *ngIf="filteredUsers.length === 0">
+      <td colspan="2" class="text-center text-danger">
+        No users found
+      </td>
+    </tr>
+  </tbody>
+</table>

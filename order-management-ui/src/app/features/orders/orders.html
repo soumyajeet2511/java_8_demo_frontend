@@ -1,0 +1,14 @@
+
+<h3>Orders</h3>
+
+<table class="table table-hover">
+  <tr>
+    <th>ID</th>
+    <th>Product</th>
+  </tr>
+
+  <tr *ngFor="let o of orders">
+    <td>{{o.id}}</td>
+    <td>{{o.product}}</td>
+  </tr>
+</table>

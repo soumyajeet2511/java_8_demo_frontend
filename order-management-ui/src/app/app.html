@@ -1,0 +1,32 @@
+<!-- 🔐 If NOT logged in → show login only -->
+<ng-container *ngIf="isLoggedIn(); else loginView">
+
+  <div class="d-flex">
+
+    <!-- 🔥 Sidebar --> 
+    <div class="sidebar d-flex flex-column">
+
+      <h4 class="logo">OrderCentra</h4>
+
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/users" routerLinkActive="active">Users</a>
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/payments" routerLinkActive="active">Payments</a>
+
+      <button class="logout-btn mt-auto" (click)="logout()">Logout</button>
+    </div>
+
+    <!-- 🔥 Main Content -->
+     
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</ng-container>
+
+<!-- 🔐 Login View -->
+<ng-template #loginView>
+  <router-outlet></router-outlet>
+</ng-template>
