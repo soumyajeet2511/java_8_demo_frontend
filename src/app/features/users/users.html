@@ -26,15 +26,17 @@
 <table class="table table-bordered table-striped">
   <thead>
     <tr>
-      <th>ID</th>
-      <th>Name</th>
+      <th>NAME</th>
+      <th>EMAIL</th>
+      <th>CREATED DATE</th>
     </tr>
   </thead>
 
   <tbody>
     <tr *ngFor="let u of filteredUsers">
-      <td>{{u.id}}</td>
       <td>{{u.name}}</td>
+      <td>{{u.email}}</td>
+      <td>{{u.createdDate}}</td>
     </tr>
 
     <!-- ❌ No Data -->

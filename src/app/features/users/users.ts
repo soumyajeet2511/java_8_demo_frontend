@@ -14,7 +14,7 @@ export class UsersComponent implements OnInit {
   users: any[] = [];
   name = '';
   email = '';
-search = '';
+  search = '';
 
   constructor(private service: UserService, private cd: ChangeDetectorRef) { }
 
@@ -30,14 +30,14 @@ search = '';
   }
 
   get filteredUsers() {
-  if (!this.search) {
-    return this.users;
-  }
+    if (!this.search) {
+      return this.users;
+    }
 
-  return this.users.filter(u =>
-    u.name.toLowerCase().includes(this.search.toLowerCase())
-  );
-}
+    return this.users.filter(u =>
+      u.name.toLowerCase().includes(this.search.toLowerCase())
+    );
+  }
   addUser() {
     this.service.addUser(this.name, this.email).subscribe(() => this.load());
   }
